@@ -2,6 +2,8 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
 import "./index.css";
+import API_BASE_URL from "../apiConfig"; // adjust the path if needed
+
 import { useContext } from "react";
 import { AppProvider } from "./Context/Context.jsx";
 // import { BrowserRouter as Router } from "react-router-dom";

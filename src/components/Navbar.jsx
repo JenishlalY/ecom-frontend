@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import Home from "./Home"
 import axios from "axios";
+import API_BASE_URL from "../apiConfig"; // adjust the path if needed
+
 // import { json } from "react-router-dom";
 // import { BiSunFill, BiMoon } from "react-icons/bi";
 
@@ -22,7 +24,7 @@ const Navbar = ({ onSelectCategory, onSearch }) => {
 
   const fetchData = async (value) => {
     try {
-      const response = await axios.get("http://localhost:8080/api/product");
+      const response = await axios.get(`${API_BASE_URL}/api/product`);
       setSearchResults(response.data);
       console.log(response.data);
     } catch (error) {
@@ -36,7 +38,7 @@ const Navbar = ({ onSelectCategory, onSearch }) => {
       setShowSearchResults(true)
     try {
       const response = await axios.get(
-        `http://localhost:8080/api/product/search?keyword=${value}`
+        `${API_BASE_URL}/api/product/search?keyword=${value}`
       );
       setSearchResults(response.data);
       setNoResults(response.data.length === 0);
